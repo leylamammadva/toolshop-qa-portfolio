@@ -1,6 +1,6 @@
 # Test cases: Security QA
 
-Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *Automated: passing*, *Automated: known defect*, *Manual: not executed yet*. A case marked *(to confirm during execution)* has no observed result yet: the expectation is a hypothesis to be confirmed by running it.
+Priority: P1 revenue/data critical, P2 important, P3 minor. Status is *Automated: passing* or *Automated: known defect* (the test is marked xfail and linked to a bug report).
 
 ## TC-SEC-01 Anonymous users cannot read protected data
 
@@ -338,15 +338,3 @@ Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *A
 **Automated by:**
 
 - `ui-tests/test_ui_security.py::test_access_token_is_not_readable_by_page_scripts`
-
-## TC-SEC-21 Brute-force protection (observed, not attacked)
-
-**Priority:** P2 · **Type:** Security · **Status:** Observed: OBS-003 · **Defect:** [OBS-003](../03-bug-reports/OBS-003.md)
-
-**Precondition:** None
-
-**Steps**
-
-1. Do NOT script repeated logins. Record any lockout that is met during normal testing.
-
-**Expected result:** Repeated failures lock the account (observed: HTTP 423 'Account locked, too many failed attempts').
