@@ -12,9 +12,7 @@ The application under test is [Toolshop](https://practicesoftwaretesting.com), a
 
 | | |
 |---|---|
-| Manual test cases written | **85** in 6 modules (authentication, catalogue, cart, checkout, account/UI, security) |
-| ...linked to an automated test | 68 |
-| ...manual only, not executed yet | 17 (marked as such in each file) |
+| Test cases designed | **68** in 5 modules (authentication, catalogue, cart, checkout, security), each with steps, expected result and a link to its automated test |
 | Automated tests | **154**: 81 API, 44 security, 29 UI (Playwright, Chromium) |
 | Tests that document a known defect (`xfail`) | 20 |
 | Bug reports | **8** (2 High, 4 Medium, 2 Low), plus 4 observations and a list of rejected suspicions |
@@ -41,7 +39,7 @@ Things that were checked and **passed** are just as important: other customers' 
 
 ```
 01-test-plan/        scope, approach, environment, data rules, risks, exit criteria
-02-test-cases/       85 scripted test cases (steps, expected result, status, link to automation)
+02-test-cases/       68 scripted test cases (steps, expected result, status, link to automation)
 03-bug-reports/      8 bug reports, 4 observations, severity scale, rejected suspicions
 04-security-qa/      rules of engagement, OWASP API Top 10 coverage, lessons learned
 api-tests/           functional API tests (pytest + requests)
@@ -81,7 +79,7 @@ To test another copy of the application, set `TOOLSHOP_UI_URL` and `TOOLSHOP_API
 
 ## Limitations
 
-- **The 17 manual-only test cases are written but not executed yet.** Cases whose expected result was not observed carry the note "(to confirm during execution)". They are a to-do list, not results.
+- Every test case is automated. Exploratory testing, accessibility, responsive layout, favourites, profile editing and the contact form were not covered.
 - **The UI tests are not part of the automatic CI run.** The public web application is behind a Cloudflare bot challenge that blocks CI runners, so the UI job starts by hand only. The UI suite is run locally (28 passed, 1 expected failure at the last run) and can target a self-hosted copy through `TOOLSHOP_UI_URL` and `TOOLSHOP_API_URL`. No attempt is made to get around the bot protection.
 - The environment is public and shared: results can differ over time, and a failure can be an outage or a rate limit. A failure is investigated before it is reported.
 - Administrator functionality is not covered (there are no administrator credentials), and there is no load, penetration or accessibility testing beyond the few cases listed.
