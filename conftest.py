@@ -28,13 +28,6 @@ def api() -> Api:
     return Api()
 
 
-@pytest.fixture(scope="session")
-def demo_token(api) -> str:
-    response = api.login(config.DEMO_CUSTOMER_EMAIL, config.DEMO_CUSTOMER_PASSWORD)
-    assert response.status_code == 200, f"demo account login failed: {response.status_code}"
-    return response.json()["access_token"]
-
-
 def _register_and_login(api: Api, prefix: str) -> dict:
     payload = new_user_payload(prefix)
     created = api.post("/users/register", json=payload, token=None)
@@ -60,3 +53,10 @@ def user_a(api) -> dict:
 def user_b(api) -> dict:
     """A second customer, used to check that users cannot reach each other's data."""
     return _register_and_login(api, "qa.b")
+
+
+@pytest.fixture
+def fresh_user(api) -> dict:
+    """A brand-new customer for one test. Use it for anything that can lock an account
+    (wrong passwords) so that the shared session users stay usable."""
+    return _register_and_login(api, "qa.fresh")
