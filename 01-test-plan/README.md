@@ -21,7 +21,7 @@ This plan describes how the Toolshop application is tested: what is covered, how
 
 **In scope**
 
-| Area | Functional (manual + automated) | Security |
+| Area | Functional (automated) | Security |
 |---|---|---|
 | Authentication and account | registration, login, token, password policy | brute-force protection, user enumeration, token tampering, logout, mass assignment |
 | Product catalogue | list, pagination, sort, search, filters, details | injection and XSS through search |

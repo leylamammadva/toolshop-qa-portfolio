@@ -4,7 +4,7 @@
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Playwright](https://img.shields.io/badge/UI-Playwright-45ba4b)
 
-End-to-end quality assurance of an e-commerce application, with a focus on **security QA**: a test plan, manual test cases, an automated API, UI and security test suite, bug reports with evidence, and a CI pipeline.
+End-to-end quality assurance of an e-commerce application, with a focus on **security QA**: a test plan, scripted test cases, an automated API, UI and security test suite, bug reports with evidence, and a CI pipeline.
 
 The application under test is [Toolshop](https://practicesoftwaretesting.com), a public practice application built for testers. It has a web front end and a REST API.
 
