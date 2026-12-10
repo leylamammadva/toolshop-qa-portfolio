@@ -2,26 +2,12 @@
 
 import pytest
 
+from common.shop import billing_address, make_cart
+
 
 @pytest.fixture(scope="module")
 def address(api):
-    """The application validates billing addresses against its own address service, so we use
-    an address that it returns itself."""
-    data = api.get("/postcode-lookup", params={"country": "NL", "postcode": "1012LG", "house_number": "1"},
-                   token=None).json()
-    return {
-        "billing_street": f"{data['street']} {data['house_number']}",
-        "billing_city": data["city"],
-        "billing_state": data["state"],
-        "billing_country": "NL",
-        "billing_postal_code": data["postcode"],
-    }
-
-
-def make_cart(api, product, quantity):
-    cart_id = api.post("/carts", token=None).json()["id"]
-    api.post(f"/carts/{cart_id}", json={"product_id": product["id"], "quantity": quantity}, token=None)
-    return cart_id
+    return billing_address(api)
 
 
 def invoice_body(address, cart_id, method="cash-on-delivery", details=None):

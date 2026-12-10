@@ -7,6 +7,7 @@ import pytest
 from common import config
 from common.api import Api
 from common.data import new_user_payload
+from common.shop import place_order
 
 
 def pytest_report_header(config_obj=None, *args, **kwargs):  # pragma: no cover
@@ -60,3 +61,9 @@ def fresh_user(api) -> dict:
     """A brand-new customer for one test. Use it for anything that can lock an account
     (wrong passwords) so that the shared session users stay usable."""
     return _register_and_login(api, "qa.fresh")
+
+
+@pytest.fixture(scope="session")
+def user_a_invoice(api, user_a) -> dict:
+    """One real order by user A, for tests that need somebody else's data to try to reach."""
+    return place_order(api, user_a)
