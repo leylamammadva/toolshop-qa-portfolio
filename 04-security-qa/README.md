@@ -21,7 +21,7 @@ The application is a public practice target, but it is **shared with other learn
 |---|---|---|---|
 | API1 | Broken Object Level Authorization | Another customer's profile and invoice by id; invoice list isolation | Passed (TC-SEC-03, TC-SEC-04) |
 | API2 | Broken Authentication | Token with a changed payload; unsigned (`alg: none`) token; garbage token; logout invalidates the token; change password needs the current password; password policy and leaked-password check; identical login errors; password-reset responses | Passed, except **BUG-004** (reset reveals which e-mails exist). Lockout after repeated failures was observed (OBS-003). |
-| API3 | Broken Object Property Level Authorization | Registration with `role=admin`; password data in `/users/me` | Passed (TC-SEC-08, TC-AUTH-13) |
+| API3 | Broken Object Property Level Authorization | Registration with `role=admin`; password data in `/users/me` | Passed (TC-SEC-08; `test_me_does_not_expose_password_data`) |
 | API4 | Unrestricted Resource Consumption | A 5,000-character field; a 2,000-character search. A rate limit of about 60 requests a minute exists. | Passed. Load testing is out of scope. |
 | API5 | Broken Function Level Authorization | Administrator reads as a customer; catalogue writes without a token and as a customer | Reads passed. **BUG-003**: write endpoints are reachable without authentication or role. |
 | API6 | Unrestricted Access to Sensitive Business Flows | Re-using a cart for several orders | **BUG-002** |
