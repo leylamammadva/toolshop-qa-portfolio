@@ -25,8 +25,9 @@ def _valid_address_payload(api: Api, prefix: str) -> dict:
     """A user whose profile address is accepted by checkout (the application checks it)."""
     address = billing_address(api)
     payload = new_user_payload(prefix)
+    street, house_number = address["billing_street"].rsplit(" ", 1)  # the form has a separate house-number field
     payload["address"] = {
-        "street": address["billing_street"], "city": address["billing_city"],
+        "street": street, "house_number": house_number, "city": address["billing_city"],
         "state": address["billing_state"], "country": address["billing_country"],
         "postal_code": address["billing_postal_code"],
     }
