@@ -118,11 +118,16 @@ def test_brand_filter_returns_only_that_brand(api):
 
 @pytest.mark.api
 def test_product_details_match_the_list(api):
-    listed = products(api, page=1)["data"][0]
-    detail = api.get(f"/products/{listed['id']}", token=None)
-    assert detail.status_code == 200
-    assert detail.json()["name"] == listed["name"]
-    assert detail.json()["price"] == listed["price"]
+    """List and detail must agree. The environment is shared, so if somebody edits the product
+    between the two calls we read the list once more before declaring a mismatch."""
+    for _ in range(2):
+        listed = products(api, page=1)["data"][0]
+        detail = api.get(f"/products/{listed['id']}", token=None)
+        assert detail.status_code == 200
+        body = detail.json()
+        if (body["name"], body["price"]) == (listed["name"], listed["price"]):
+            return
+    pytest.fail(f"list says {listed['name']!r} {listed['price']}, detail says {body['name']!r} {body['price']}")
 
 
 @pytest.mark.api
