@@ -6,6 +6,7 @@ import pytest
 
 from common import config
 from common.api import Api
+from common.customers import Customer
 from common.data import new_user_payload
 from common.shop import place_order
 
@@ -29,35 +30,29 @@ def api() -> Api:
     return Api()
 
 
-def _register_and_login(api: Api, prefix: str) -> dict:
+def _register_and_login(api: Api, prefix: str) -> Customer:
     payload = new_user_payload(prefix)
     created = api.post("/users/register", json=payload, token=None)
     assert created.status_code == 201, created.text
-    login = api.login(payload["email"], payload["password"])
-    assert login.status_code == 200, login.text
-    return {
-        "id": created.json()["id"],
-        "email": payload["email"],
-        "password": payload["password"],
-        "token": login.json()["access_token"],
-        "payload": payload,
-    }
+    customer = Customer(api, created.json()["id"], payload)
+    assert customer.token  # sign in once now so that a broken account fails here, not later
+    return customer
 
 
 @pytest.fixture(scope="session")
-def user_a(api) -> dict:
+def user_a(api) -> Customer:
     """A freshly registered customer. Tokens last about five minutes."""
     return _register_and_login(api, "qa.a")
 
 
 @pytest.fixture(scope="session")
-def user_b(api) -> dict:
+def user_b(api) -> Customer:
     """A second customer, used to check that users cannot reach each other's data."""
     return _register_and_login(api, "qa.b")
 
 
 @pytest.fixture
-def fresh_user(api) -> dict:
+def fresh_user(api) -> Customer:
     """A brand-new customer for one test. Use it for anything that can lock an account
     (wrong passwords) so that the shared session users stay usable."""
     return _register_and_login(api, "qa.fresh")
