@@ -9,6 +9,8 @@ import requests
 
 from . import config
 
+MAX_RATE_LIMIT_WAITS = 2
+
 
 class Api:
     def __init__(self, token: str | None = None):
@@ -35,14 +37,23 @@ class Api:
         attempts = 2 if method.upper() == "GET" else 1  # only safe, repeatable requests are retried
         for attempt in range(attempts):
             try:
-                return self.session.request(
-                    method, f"{self.base}{path}", headers=merged,
-                    timeout=config.REQUEST_TIMEOUT, **kwargs,
-                )
+                return self._send(method, path, merged, **kwargs)
             except (requests.ConnectionError, requests.Timeout):
                 if attempt == attempts - 1:
                     raise
                 time.sleep(1)
+
+    def _send(self, method: str, path: str, headers: dict, **kwargs) -> requests.Response:
+        """Send once. The API allows about 60 requests a minute; on HTTP 429 the request was
+        not processed, so waiting for the time the server names and sending it again is safe."""
+        for _ in range(MAX_RATE_LIMIT_WAITS + 1):
+            response = self.session.request(method, f"{self.base}{path}", headers=headers,
+                                            timeout=config.REQUEST_TIMEOUT, **kwargs)
+            if response.status_code != 429:
+                return response
+            wait = min(int(response.headers.get("Retry-After", 20)), 65)
+            time.sleep(wait)
+        return response
 
     def get(self, path, **kw):
         return self.request("GET", path, **kw)
