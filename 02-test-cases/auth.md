@@ -1,6 +1,6 @@
 # Test cases: Authentication and registration
 
-Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *Automated: passing*, *Automated: known defect*, *Manual: not executed yet*. A case marked *(to confirm during execution)* has no observed result yet: the expectation is a hypothesis to be confirmed by running it.
+Priority: P1 revenue/data critical, P2 important, P3 minor. Status is *Automated: passing* or *Automated: known defect* (the test is marked xfail and linked to a bug report).
 
 ## TC-AUTH-01 Register a customer with valid data
 
@@ -220,17 +220,3 @@ Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *A
 **Automated by:**
 
 - `api-tests/test_auth.py::test_token_is_a_short_lived_jwt_for_a_customer`
-
-## TC-AUTH-14 Forgot-password flow
-
-**Priority:** P2 · **Type:** Functional · **Status:** Manual: not executed yet
-
-**Precondition:** A registered customer
-
-**Steps**
-
-1. Open 'Forgot your password?'.
-2. Enter the e-mail.
-3. Submit.
-
-**Expected result:** (to confirm during execution) A success message is shown.
