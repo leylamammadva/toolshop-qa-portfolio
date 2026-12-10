@@ -1,0 +1,65 @@
+name: qa
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# The suites run against a public, shared practice application, so a failure is first checked
+# for an outage or rate limit before it is treated as a product defect.
+jobs:
+  documentation:
+    name: Traceability check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/check_traceability.py
+
+  api-and-security:
+    name: API and security tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run API and security tests
+        run: |
+          mkdir -p reports
+          pytest api-tests security-tests -q \
+            --junitxml=reports/api-security.xml \
+            --html=reports/api-security.html --self-contained-html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-security-report
+          path: reports/
+
+  ui:
+    name: UI tests (Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - name: Run UI tests
+        run: |
+          mkdir -p reports
+          pytest ui-tests -q \
+            --junitxml=reports/ui.xml \
+            --html=reports/ui.html --self-contained-html \
+            --screenshot=only-on-failure --output=reports/ui-artifacts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-report
+          path: reports/
