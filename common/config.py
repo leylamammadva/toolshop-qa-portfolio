@@ -1,35 +1,17 @@
 """Environment configuration.
 
-TOOLSHOP_ENV selects which deployment the suite runs against:
+The suites target the current ("stable") deployment of the Toolshop practice application.
+URLs can be overridden with TOOLSHOP_UI_URL and TOOLSHOP_API_URL, for example to point the
+suite at a self-hosted copy of the application.
 
-    stable  (default)  https://practicesoftwaretesting.com
-    bugs               https://with-bugs.practicesoftwaretesting.com (seeded defects)
-
-Running the same tests against both is how the suite shows that it can detect defects.
+Note: the separate "with-bugs" deployment is an OLDER version of the application (numeric ids,
+no /carts endpoint, a different registration format), so these suites do not run against it.
 """
 
 import os
 
-ENVIRONMENTS = {
-    "stable": {
-        "ui": "https://practicesoftwaretesting.com",
-        "api": "https://api.practicesoftwaretesting.com",
-    },
-    "bugs": {
-        "ui": "https://with-bugs.practicesoftwaretesting.com",
-        "api": "https://api-with-bugs.practicesoftwaretesting.com",
-    },
-}
-
-ENV_NAME = os.environ.get("TOOLSHOP_ENV", "stable").lower()
-if ENV_NAME not in ENVIRONMENTS:
-    raise SystemExit(f"TOOLSHOP_ENV must be one of {sorted(ENVIRONMENTS)}, got '{ENV_NAME}'")
-
-UI_URL = os.environ.get("TOOLSHOP_UI_URL", ENVIRONMENTS[ENV_NAME]["ui"])
-API_URL = os.environ.get("TOOLSHOP_API_URL", ENVIRONMENTS[ENV_NAME]["api"])
-
-# Public demo account documented by the application.
-DEMO_CUSTOMER_EMAIL = "customer@practicesoftwaretesting.com"
-DEMO_CUSTOMER_PASSWORD = "welcome01"
+UI_URL = os.environ.get("TOOLSHOP_UI_URL", "https://practicesoftwaretesting.com")
+API_URL = os.environ.get("TOOLSHOP_API_URL", "https://api.practicesoftwaretesting.com")
+ENV_NAME = "custom" if ("TOOLSHOP_UI_URL" in os.environ or "TOOLSHOP_API_URL" in os.environ) else "stable"
 
 REQUEST_TIMEOUT = float(os.environ.get("TOOLSHOP_TIMEOUT", "20"))
