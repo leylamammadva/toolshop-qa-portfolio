@@ -110,3 +110,14 @@ def test_invalid_quantity_returns_a_validation_error(api, cart, product, quantit
     so the client always sends Accept: application/json.)"""
     response = api.post(f"/carts/{cart}", json={"product_id": product["id"], "quantity": quantity}, token=None)
     assert response.status_code == 422
+
+
+@pytest.mark.api
+@pytest.mark.xfail(
+    reason="BUG-008: without 'Accept: application/json' a validation error is reported as 404 'Resource not found'",
+    strict=False,
+)
+def test_validation_error_is_not_reported_as_404_for_a_default_accept_header(api, cart, product):
+    response = api.post(f"/carts/{cart}", json={"product_id": product["id"], "quantity": 0},
+                        headers={"Accept": "*/*"}, token=None)
+    assert response.status_code == 422, f"answered {response.status_code} {response.text[:60]!r}"
