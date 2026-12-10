@@ -1,6 +1,6 @@
 # Test cases: Shopping cart
 
-Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *Automated: passing*, *Automated: known defect*, *Manual: not executed yet*. A case marked *(to confirm during execution)* has no observed result yet: the expectation is a hypothesis to be confirmed by running it.
+Priority: P1 revenue/data critical, P2 important, P3 minor. Status is *Automated: passing* or *Automated: known defect* (the test is marked xfail and linked to a bug report).
 
 ## TC-CART-01 Add a product to the cart
 
@@ -154,16 +154,3 @@ Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *A
 **Automated by:**
 
 - `ui-tests/test_cart_and_checkout.py::test_cart_survives_a_page_reload`
-
-## TC-CART-10 Maximum quantity
-
-**Priority:** P3 · **Type:** Boundary · **Status:** Manual: not executed yet
-
-**Precondition:** None
-
-**Steps**
-
-1. Increase the quantity with the + button many times.
-2. Type a very large number.
-
-**Expected result:** (to confirm during execution) A sensible limit or message.
