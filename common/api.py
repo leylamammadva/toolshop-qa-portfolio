@@ -3,6 +3,8 @@ base URL, timeout and authentication live in one place."""
 
 from __future__ import annotations
 
+import time
+
 import requests
 
 from . import config
@@ -30,10 +32,17 @@ class Api:
             merged.pop("Authorization", None)
         elif token != "__default__":
             merged["Authorization"] = f"Bearer {token}"
-        return self.session.request(
-            method, f"{self.base}{path}", headers=merged,
-            timeout=config.REQUEST_TIMEOUT, **kwargs,
-        )
+        attempts = 2 if method.upper() == "GET" else 1  # only safe, repeatable requests are retried
+        for attempt in range(attempts):
+            try:
+                return self.session.request(
+                    method, f"{self.base}{path}", headers=merged,
+                    timeout=config.REQUEST_TIMEOUT, **kwargs,
+                )
+            except (requests.ConnectionError, requests.Timeout):
+                if attempt == attempts - 1:
+                    raise
+                time.sleep(1)
 
     def get(self, path, **kw):
         return self.request("GET", path, **kw)
