@@ -18,7 +18,7 @@ The application under test is [Toolshop](https://practicesoftwaretesting.com), a
 | Automated tests | **154**: 81 API, 44 security, 29 UI (Playwright, Chromium) |
 | Tests that document a known defect (`xfail`) | 20 |
 | Bug reports | **8** (2 High, 4 Medium, 2 Low), plus 4 observations and a list of rejected suspicions |
-| CI | GitHub Actions: traceability check, API and security tests, UI tests; HTML and JUnit reports as artifacts |
+| CI | GitHub Actions on every push: traceability check and API/security tests, with HTML and JUnit reports as artifacts. The UI job runs on demand only (see Limitations). |
 
 Every number above is produced by the repository itself: `python tools/check_traceability.py` counts the test cases and checks that each automated test they name really exists.
 
@@ -82,6 +82,7 @@ To test another copy of the application, set `TOOLSHOP_UI_URL` and `TOOLSHOP_API
 ## Limitations
 
 - **The 17 manual-only test cases are written but not executed yet.** Cases whose expected result was not observed carry the note "(to confirm during execution)". They are a to-do list, not results.
+- **The UI tests are not part of the automatic CI run.** The public web application is behind a Cloudflare bot challenge that blocks CI runners, so the UI job starts by hand only. The UI suite is run locally (28 passed, 1 expected failure at the last run) and can target a self-hosted copy through `TOOLSHOP_UI_URL` and `TOOLSHOP_API_URL`. No attempt is made to get around the bot protection.
 - The environment is public and shared: results can differ over time, and a failure can be an outage or a rate limit. A failure is investigated before it is reported.
 - Administrator functionality is not covered (there are no administrator credentials), and there is no load, penetration or accessibility testing beyond the few cases listed.
 - The deployment called "with-bugs" is an older version of the application and is not used.
