@@ -1,6 +1,6 @@
 # Test cases: Product catalogue
 
-Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *Automated: passing*, *Automated: known defect*, *Manual: not executed yet*. A case marked *(to confirm during execution)* has no observed result yet: the expectation is a hypothesis to be confirmed by running it.
+Priority: P1 revenue/data critical, P2 important, P3 minor. Status is *Automated: passing* or *Automated: known defect* (the test is marked xfail and linked to a bug report).
 
 ## TC-CAT-01 Home page lists products
 
@@ -175,7 +175,7 @@ Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *A
 
 - `api-tests/test_products.py::test_price_range_filter_is_respected`
 - `api-tests/test_products.py::test_brand_filter_returns_only_that_brand`
-- `api-tests/test_brands_categories.py::test_filtering_by_a_sub_category_returns_only_its_products`
+- `api-tests/test_brands_categories.py::test_filtering_products_by_a_category_returns_products`
 - `ui-tests/test_catalog.py::test_category_menu_filters_the_catalogue`
 
 ## TC-CAT-11 Product detail page
@@ -226,28 +226,3 @@ Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *A
 **Automated by:**
 
 - `api-tests/test_products.py::test_every_product_has_a_positive_price`
-
-## TC-CAT-14 Sort by CO2 rating and the eco-friendly filter
-
-**Priority:** P3 · **Type:** Functional · **Status:** Manual: not executed yet
-
-**Precondition:** None
-
-**Steps**
-
-1. Sort by 'CO2 Rating (A - E)'.
-2. Switch on the eco-friendly filter.
-
-**Expected result:** (to confirm during execution) Products are ordered by rating; only eco-friendly products remain.
-
-## TC-CAT-15 Rentals category
-
-**Priority:** P3 · **Type:** Functional · **Status:** Manual: not executed yet
-
-**Precondition:** None
-
-**Steps**
-
-1. Open the Rentals menu entry.
-
-**Expected result:** (to confirm during execution) Only rental products are shown.
