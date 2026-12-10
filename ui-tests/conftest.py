@@ -49,6 +49,10 @@ def signed_in_page(page, ui_user):
     """A page that is already signed in (the token is placed where the application keeps it)."""
     api = Api()
     token = api.login(ui_user["email"], ui_user["password"]).json()["access_token"]
-    page.add_init_script(f"window.localStorage.setItem('auth-token', '{token}')")
+    # Seed the token once per tab. Without the flag it would be written again after sign-out.
+    page.add_init_script(
+        "if (!sessionStorage.getItem('qa-seeded')) {"
+        f"  localStorage.setItem('auth-token', '{token}'); sessionStorage.setItem('qa-seeded', '1'); }}"
+    )
     page.ui_user = ui_user
     return page
