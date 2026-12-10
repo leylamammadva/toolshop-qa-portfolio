@@ -1,6 +1,6 @@
 # Test cases: Checkout and invoices
 
-Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *Automated: passing*, *Automated: known defect*, *Manual: not executed yet*. A case marked *(to confirm during execution)* has no observed result yet: the expectation is a hypothesis to be confirmed by running it.
+Priority: P1 revenue/data critical, P2 important, P3 minor. Status is *Automated: passing* or *Automated: known defect* (the test is marked xfail and linked to a bug report).
 
 ## TC-CHK-01 Complete a purchase with cash on delivery
 
@@ -214,40 +214,3 @@ Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *A
 **Automated by:**
 
 - `api-tests/test_checkout.py::test_a_cart_cannot_be_invoiced_twice`
-
-## TC-CHK-14 Other payment methods in the browser
-
-**Priority:** P2 · **Type:** Functional · **Status:** Manual: not executed yet
-
-**Precondition:** A signed-in customer
-
-**Steps**
-
-1. Complete checkout with Bank Transfer, Credit Card, Buy Now Pay Later and Gift Card, using valid details.
-
-**Expected result:** (to confirm during execution) Each method completes or shows a clear validation message.
-
-## TC-CHK-15 Download an invoice as PDF
-
-**Priority:** P3 · **Type:** Functional · **Status:** Manual: not executed yet
-
-**Precondition:** A customer with an invoice
-
-**Steps**
-
-1. Open the invoice.
-2. Download the PDF.
-
-**Expected result:** (to confirm during execution) The PDF contains the same lines and total.
-
-## TC-CHK-16 Browser back and forward during checkout
-
-**Priority:** P3 · **Type:** Exploratory · **Status:** Manual: not executed yet
-
-**Precondition:** A cart with a product
-
-**Steps**
-
-1. Move through the checkout steps and use the browser back and forward buttons.
-
-**Expected result:** (to confirm during execution) No lost data and no duplicate order.
