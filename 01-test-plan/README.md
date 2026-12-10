@@ -28,6 +28,7 @@ This plan describes how the Toolshop application is tested: what is covered, how
 | Cart | create, add, change quantity, remove | input validation |
 | Checkout and invoices | address, payment methods, totals, invoice list | access to other customers' invoices (BOLA) |
 | Administration | n/a (no admin account) | whether write endpoints are protected |
+| Not covered | favourites, profile editing, contact form, language switch, comparison, accessibility, responsive layout | n/a |
 | Transport and headers | n/a | HTTPS, security headers, information disclosure |
 
 **Out of scope, and why**
@@ -44,7 +45,7 @@ This plan describes how the Toolshop application is tested: what is covered, how
 
 | Level | Type | Tool | Folder |
 |---|---|---|---|
-| Manual | Scripted test cases and exploratory sessions | Browser, DevTools | `02-test-cases/` |
+| Test design | Scripted test cases with steps and expected results, each linked to an automated test | Markdown | `02-test-cases/` |
 | API | Functional | pytest + requests | `api-tests/` |
 | UI | End-to-end, page-object pattern | pytest + Playwright (Chromium) | `ui-tests/` |
 | Security | Authorization, authentication, input handling, headers | pytest + requests, Playwright | `security-tests/`, `ui-tests/test_ui_security.py` |
@@ -72,7 +73,7 @@ This plan describes how the Toolshop application is tested: what is covered, how
 **Entry:** both URLs respond; the registration endpoint accepts a new user.
 
 **Exit:**
-- All test cases of priority P1 and P2 have been executed.
+- All test cases of priority P1 and P2 have been executed (all are automated).
 - Every automated test passes, or is an `xfail` linked to a documented defect.
 - No defect classified **Critical** is open without an agreed decision.
 - All defects have a report with reproduction steps and evidence.
@@ -88,4 +89,4 @@ This plan describes how the Toolshop application is tested: what is covered, how
 | Misreading a client artefact as a product defect | False bug reports | Every suspected defect is reproduced with a clean client and a second request before it is written up. |
 
 ## 9. Deliverables
-Test plan (this document), manual test cases, bug reports, security QA notes, automated API, UI and security suites, a traceability matrix, and a CI pipeline that publishes the test report.
+Test plan (this document), test cases, bug reports, security QA notes, automated API, UI and security suites, a traceability matrix, and a CI pipeline that publishes the test report.
