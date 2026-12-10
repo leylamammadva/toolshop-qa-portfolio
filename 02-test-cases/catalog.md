@@ -175,7 +175,7 @@ Priority: P1 revenue/data critical, P2 important, P3 minor. Status is one of: *A
 
 - `api-tests/test_products.py::test_price_range_filter_is_respected`
 - `api-tests/test_products.py::test_brand_filter_returns_only_that_brand`
-- `api-tests/test_brands_categories.py::test_filtering_products_by_a_category_returns_products`
+- `api-tests/test_brands_categories.py::test_filtering_by_a_sub_category_returns_only_its_products`
 - `ui-tests/test_catalog.py::test_category_menu_filters_the_catalogue`
 
 ## TC-CAT-11 Product detail page

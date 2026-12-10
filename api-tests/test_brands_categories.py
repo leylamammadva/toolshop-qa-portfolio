@@ -59,8 +59,15 @@ def test_category_slugs_are_unique_among_top_level_categories(api):
 
 
 @pytest.mark.api
-def test_filtering_products_by_a_category_returns_products(api):
-    category = api.get("/categories/tree", token=None).json()[0]
-    response = api.get("/products", params={"by_category": category["id"]}, token=None)
-    assert response.status_code == 200
-    assert response.json()["total"] > 0
+def test_filtering_by_a_sub_category_returns_only_its_products(api):
+    """Products belong to leaf categories. Other testers add empty categories, so use the first
+    sub-category that has products."""
+    for parent in api.get("/categories/tree", token=None).json():
+        for child in parent["sub_categories"]:
+            response = api.get("/products", params={"by_category": child["id"]}, token=None)
+            assert response.status_code == 200
+            body = response.json()
+            if body["total"] > 0:
+                assert {p["category"]["id"] for p in body["data"]} == {child["id"]}
+                return
+    pytest.fail("no sub-category has any product")
